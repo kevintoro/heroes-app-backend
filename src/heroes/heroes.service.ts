@@ -116,7 +116,14 @@ export class HeroesService {
     const { name, team, category, universe, status, strength } =
       advancedSearchDto;
 
-    if (!name && !team && !category && !universe && !status && !strength) {
+    if (
+      !name &&
+      !team &&
+      !category &&
+      !universe &&
+      !status &&
+      typeof strength !== 'number'
+    ) {
       throw new BadRequestException(
         'At least one search parameter is required',
       );
@@ -163,5 +170,19 @@ export class HeroesService {
     }
 
     return filteredHeroes.sort((a, b) => a.name.localeCompare(b.name));
+  }
+
+  findHeroesMeta() {
+    const teams = this.heroes.map((hero) => hero.team);
+    const categories = this.heroes.map((hero) => hero.category);
+    const universes = this.heroes.map((hero) => hero.universe);
+    const statuses = this.heroes.map((hero) => hero.status);
+
+    return {
+      teams: [...new Set(teams)],
+      categories: [...new Set(categories)],
+      universes: [...new Set(universes)],
+      statuses: [...new Set(statuses)],
+    };
   }
 }

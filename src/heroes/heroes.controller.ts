@@ -41,6 +41,11 @@ export class HeroesController {
     return this.heroesService.findByAdvancedSearch(advancedSearchDto);
   }
 
+  @Get('/meta')
+  getMeta() {
+    return this.heroesService.findHeroesMeta();
+  }
+
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.heroesService.findOne(id);
